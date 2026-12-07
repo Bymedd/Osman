@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türklerin Tarihi – Bozkırlardan Günümüze</title>
+    <meta name="description" content="Bozkırlardan günümüze Türk tarihini scroll ile ilerleyen sinematik bir harita anlatısı olarak sunan, yerel çalışan dijital atlas.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/scenes.css">
+    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-inner">
+            <p class="loader-kicker">DİJİTAL TARİH ATLASI</p>
+            <h1>TÜRKLERİN<br>TARİHİ</h1>
+            <p class="loader-sub">Bozkırlardan kıtalara uzanan binlerce yıllık bir yolculuk</p>
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Sabit atlas sahnesi -->
+    <div id="atlas-stage">
+        <svg id="atlas" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="sea-grad" cx="52%" cy="46%" r="72%">
+                    <stop offset="0%" stop-color="#d3dfdc"/>
+                    <stop offset="62%" stop-color="#b9cdcc"/>
+                    <stop offset="100%" stop-color="#93b0b4"/>
+                </radialGradient>
+                <linearGradient id="land-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f0e2c6"/>
+                    <stop offset="100%" stop-color="#e2cfac"/>
+                </linearGradient>
+            </defs>
+            <rect width="1000" height="600" fill="url(#sea-grad)"/>
+            <g id="atlas-world">
+                <g id="atlas-grid"></g>
+                <g id="atlas-land"></g>
+                <g id="atlas-lakes"></g>
+                <g id="atlas-realms"></g>
+                <g id="atlas-routes"></g>
+            </g>
+            <g id="atlas-markers"></g>
+        </svg>
+        <div class="atlas-vignette"></div>
+
+        <div class="atlas-caption">
+            <span class="atlas-count" id="atlas-count">01 / 26</span>
+            <span class="atlas-era" id="atlas-era">BOZKIR VE KÖKEN</span>
+            <p class="atlas-title" id="atlas-title">Coğrafyanın Hikâyesi</p>
+            <span class="atlas-dates" id="atlas-dates">Coğrafi çerçeve</span>
+        </div>
+    </div>
+
+    <main id="story">
+
+        <section id="intro" class="intro">
+            <div class="intro-inner">
+                <p class="intro-kicker">SİNEMATİK TARİH ATLASI</p>
+                <h1 class="intro-title">TÜRKLERİN<br><span>TARİHİ</span></h1>
+                <p class="intro-sub">Bozkırlardan kıtalara uzanan binlerce yıllık bir yolculuk.</p>
+                <button id="intro-start" class="intro-start" type="button">
+                    Yolculuğa Başla <span aria-hidden="true">↓</span>
+                </button>
+            </div>
+            <div class="intro-scroll">
+                <span class="scroll-mouse"><span></span></span>
+                <span>Aşağı kaydır</span>
+            </div>
+        </section>
+
+        <div id="scenes"></div>
+
+        <section id="outro" class="outro">
+            <div class="outro-card">
+                <p class="outro-kicker">KAYNAKÇA VE NOTLAR</p>
+                <h2>Bu anlatının dayandığı kaynaklar</h2>
+                <p class="outro-note">
+                    Metinler belgesel anlatımıyla yazıldı; tarihî belirsizlikler gizlenmedi.
+                    Önemli iddialar tek bir genel kaynağa dayandırılmadı, tartışmalı konular
+                    ilgili sahnede açıkça işaretlendi.
+                </p>
+                <ul id="sources-list" class="sources-list"></ul>
+                <p class="outro-disclaimer" id="outro-disclaimer">
+                    Haritadaki devlet sınırları yaklaşık ve temsilîdir; kesin tarihî sınır iddiası taşımaz.
+                </p>
+                <p class="outro-disclaimer" id="image-disclaimer"></p>
+                <p class="outro-credit">Türklerin Tarihi — Bozkırlardan Günümüze · yerel çalışan bağımsız proje</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dönem şeridi -->
+    <nav id="timeline" aria-label="Dönem şeridi">
+        <div class="timeline-head">
+            <span class="tl-now" id="tl-now"></span>
+            <span class="tl-hint">Döneme tıkla · ← → ile geç</span>
+        </div>
+        <div class="timeline-track" id="timeline-track"></div>
+        <div class="timeline-bar"><span id="timeline-progress"></span></div>
+    </nav>
+
+    <!-- Kontroller -->
+    <div class="controls">
+        <button id="btn-legend" class="ctrl" type="button" title="Harita lejantı" aria-label="Harita lejantı">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8" cy="8.5" r="1.4"/>
+                <path d="M3 16l6-5 5 5 3-3 4 4"/>
+            </svg>
+        </button>
+        <button id="btn-play" class="ctrl ctrl-wide" type="button" title="Otomatik oynat" aria-label="Otomatik oynat">
+            <span>Oynat</span>
+        </button>
+        <button id="btn-speed" class="ctrl ctrl-wide" type="button" title="Oynatma hızı: 1x" aria-label="Oynatma hızı: 1x">
+            <span>1x</span>
+        </button>
+    </div>
+
+    <!-- Harita lejantı -->
+    <aside id="map-legend" class="map-legend" aria-label="Harita lejantı">
+        <div class="legend-head">
+            <h3>Harita Lejantı</h3>
+            <button id="legend-close" type="button" aria-label="Lejantı kapat">×</button>
+        </div>
+        <div id="legend-body"></div>
+    </aside>
+
+    <!-- Bilgi kartı -->
+    <aside id="info-card" class="info-card" aria-live="polite"></aside>
+
+    <noscript>
+        <p class="fatal">Bu deneyim için JavaScript gereklidir.</p>
+    </noscript>
+
+    <script src="data/geo/land110m.js"></script>
+    <script src="data/geo/lakes110m.js"></script>
+    <script src="data/places.js"></script>
+    <script src="data/sources.js"></script>
+    <script src="data/periods-1.js"></script>
+    <script src="data/periods-2.js"></script>
+    <script src="data/periods-3.js"></script>
+
+    <script src="js/map-engine.js"></script>
+    <script src="js/scene-manager.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/scroll-engine.js"></script>
+    <script src="js/animation-engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

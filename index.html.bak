@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÃ¼rklerin Tarihi â€“ BozkÄ±rlardan GÃ¼nÃ¼mÃ¼ze</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/scenes.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- YÃ¼kleme EkranÄ± -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1>TÃœRKLERÄ°N<br>TARÄ°HÄ°</h1>
+            <p>BozkÄ±rlardan KÄ±talara Uzanan Binlerce YÄ±llÄ±k Bir Yolculuk</p>
+            <div class="loader-bar">
+                <div class="loader-progress" id="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Konteyner -->
+    <div id="app">
+
+        <!-- AÃ§Ä±lÄ±ÅŸ EkranÄ± -->
+        <section id="scene-intro" class="scene active">
+            <div class="intro-bg">
+                <svg id="intro-map" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <pattern id="parchment" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+                            <rect width="200" height="200" fill="#f4e9d8"/>
+                            <path d="M0,10 Q20,5 40,10 T80,10 M0,30 Q20,35 40,30 T80,30 M20,60 Q40,55 60,60 T100,60" fill="none" stroke="#d4c3a8" stroke-width="1" opacity="0.3"/>
+                        </pattern>
+                    </defs>
+                    <rect width="1200" height="800" fill="url(#parchment)"/>
+
+                    <g id="map-eurasia" class="map-layer">
+                        <path id="continent-asia" d="M300,400 Q450,300 600,350 Q750,400 900,450 Q950,600 800,650 Q650,700 500,650 Q350,600 300,500 Q250,450 300,400" fill="#e8dcc4" stroke="#c7b191" stroke-width="2"/>
+                        <path id="region-central-asia" d="M400,450 Q500,400 600,420 Q700,450 650,550 Q550,580 450,560 Q400,520 400,450" fill="#d9c8af" stroke="#b8a388" stroke-width="2"/>
+                        <path id="mountains" d="M350,420 Q380,380 420,410 Q460,440 500,400 Q540,360 580,390 Q620,420 660,380 Q700,410 740,380 Q780,410 820,370" fill="none" stroke="#a88b6b" stroke-width="3" stroke-linecap="round"/>
+                        <path id="rivers" d="M450,300 Q480,380 520,450 Q550,520 580,580" fill="none" stroke="#b8c9d8" stroke-width="2" opacity="0.6"/>
+                    </g>
+
+                    <g id="map-animation-layer" class="map-animation"></g>
+                </svg>
+            </div>
+
+            <div class="intro-content">
+                <h1 class="title-main">TÃœRKLERÄ°N<br>TARÄ°HÄ°</h1>
+                <h2 class="title-sub">BozkÄ±rlardan KÄ±talara Uzanan<br>Binlerce YÄ±llÄ±k Bir Yolculuk</h2>
+                <div class="intro-hint">YolculuÄŸa BaÅŸla â†“</div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="scroll-bar"></div>
+            </div>
+        </section>
+        <!-- Tarihsel Sahne BÃ¶lÃ¼mÃ¼ -->
+        <section id="scenes" class="scenes-container">
+
+            <!-- Sahne 1: CoÄŸrafyanÄ±n Hikayesi -->
+            <div id="scene-1" class="scene" data-period="1" data-scroll-start="0" data-scroll-end="100">
+                <div class="scene-bg"></div>
+                <div class="scene-content">
+                    <h2 class="scene-title">BÃ¶lÃ¼m 1 â€“ CoÄŸrafyanÄ±n Hikayesi</h2>
+                    <div class="scene-text">
+                        <p class="fade-in" data-scroll-trigger="10">Orta Asya, geniÅŸ bozkÄ±rlar, yÃ¼ksek daÄŸlar ve uÃ§suz bucaksÄ±z vadilerin evidir.</p>
+                        <p class="fade-in" data-scroll-trigger="30">Bu coÄŸrafya, binlerce yÄ±l boyunca insan topluluklarÄ±nÄ±n hayvancÄ±lÄ±k, tarÄ±m ve ticaret etrafÄ±nda geliÅŸtiÄŸi bir topraktÄ±r.</p>
+                        <p class="fade-in" data-scroll-trigger="50">DaÄŸlar mevkii koruma saÄŸlamÄ±ÅŸ, nehirler yaÅŸam kaynaÄŸÄ± olurken, bozkÄ±rlar sÃ¼rÃ¼ hayvancÄ±lÄ±ÄŸÄ± ve gÃ¶Ã§ iÃ§in geniÅŸ alanlar sunmuÅŸtur.</p>
+                    </div>
+                    <div class="scene-map-controls">
+                        <button id="btn-zoom-central-asia" class="map-btn">Orta Asya'ya YakÄ±nlaÅŸ</button>
+                    </div>
+                </div>
+                <div class="scene-timeline-marker" data-timeline-pos="5"></div>
+            </div>
+
+            <!-- Sahne 2: Tarih Ã–ncesi ve Erken Topluluklar -->
+            <div id="scene-2" class="scene" data-period="2" data-scroll-start="100" data-scroll-end="200">
+                <div class="scene-bg"></div>
+                <div class="scene-content">
+                    <h2 class="scene-title">BÃ¶lÃ¼m 2 â€“ Tarih Ã–ncesi ve Erken Topluluklar</h2>
+                    <div class="scene-text">
+                        <p class="fade-in" data-scroll-trigger="110">Tarih Ã¶ncesi dÃ¶nemde Orta Asya'da farklÄ± arkeolojik kÃ¼ltÃ¼rler yaÅŸardÄ±.</p>
+                        <p class="fade-in" data-scroll-trigger="130">Bu topluluklar, tarÄ±m ve hayvancÄ±lÄ±k etrafÄ±nda organize olmaya baÅŸlamÄ±ÅŸlardÄ±.</p>
+                        <p class="fade-in" data-scroll-trigger="150" style="color: #8a6d3b;">Not: Bu kÃ¼ltÃ¼rlerin doÄŸrudan TÃ¼rk kimliÄŸiyle iliÅŸkisi kesin tarihÃ® kanÄ±tla desteklenmemektedir. (TartÄ±ÅŸmalÄ± gÃ¶rÃ¼ÅŸ)</p>
+                    </div>
+                    <div class="scene-map-controls">
+                        <button id="btn-show-prehistoric" class="map-btn">Arkeolojik BÃ¶lgeleri GÃ¶ster</button>
+                    </div>
+                </div>
+                <div class="scene-timeline-marker" data-timeline-pos="15"></div>
+            </div>
+
+            <!-- Sahne 3: Ä°lk TÃ¼rk Siyasi OluÅŸumlarÄ± -->
+            <div id="scene-3" class="scene" data-period="3" data-scroll-start="200" data-scroll-end="300">
+                <div class="scene-bg"></div>
+                <div class="scene-content">
+                    <h2 class="scene-title">BÃ¶lÃ¼m 3 â€“ Ä°lk TÃ¼rk Siyasi OluÅŸumlarÄ±</h2>
+                    <div class="scene-text">
+                        <p class="fade-in" data-scroll-trigger="210">TarihÃ® kaynaklarÄ±n desteklediÄŸi erken dÃ¶nem TÃ¼rk topluluklarÄ± ve siyasi oluÅŸumlarÄ± burada anlatÄ±lmaktadÄ±r.</p>
+                        <p class="fade-in" data-scroll-trigger="230">Bu dÃ¶nemde TÃ¼rk topluluklarÄ±, Orta Asya'nÄ±n farklÄ± coÄŸrafyalarÄ±nda siyasi teÅŸebbÃ¼ler geliÅŸtirmeye baÅŸlamÄ±ÅŸlardÄ±r.</p>
+                    </div>
+                    <div class="scene-map-controls">
+                        <button id="btn-show-early-states" class="map-btn">Erken Siyasi OluÅŸumlarÄ± GÃ¶ster</button>
+                    </div>
+                </div>
+                <div class="scene-timeline-marker" data-timeline-pos="25"></div>
+            </div>
+
+            <!-- Sahne 4: Hunlar -->
+            <div id="scene-4" class="scene" data-period="4" data-scroll-start="300" data-scroll-end="400">
+                <div id="dynamic-scenes-container"></div>
+                <div class="scene-bg"></div>
+                <div class="scene-content">
+                    <h2 class="scene-title">BÃ¶lÃ¼m 4 â€“ Hunlar</h2>
+                    <div class="scene-text">
+                        <p class="fade-in" data-scroll-trigger="310">Hunlar, tarihÃ® kayÄ±tlara geÃ§en ilk bÃ¼yÃ¼k TÃ¼rk gÃ¶Ã§leri arasÄ±nda yer alÄ±r.</p>
+                        <p class="fade-in" data-scroll-trigger="330">Orta Asya'dan Avrasya'ya uzanan geniÅŸ bir coÄŸrafyada hÃ¼kÃ¼m sÃ¼rmÃ¼ÅŸler, tarihi yÃ¶nlendirici savaÅŸlar etmiÅŸlerdir.</p>
+                        <p class="fade-in" data-scroll-trigger="350">GÃ¶Ã§ hareketleri harita Ã¼zerinde animasyonla gÃ¶sterilmektedir.</p>
+                    </div>
+                    <div class="scene-map-controls">
+                        <button id="btn-show-hun-migration" class="map-btn">Hun GÃ¶Ã§ RotalarÄ±nÄ± Animasyonla GÃ¶ster</button>
+                    </div>
+                </div>
+                <div class="scene-timeline-marker" data-timeline-pos="35"></div>
+            </div>
+
+        <!-- Zaman Ã‡izelgesi -->
+        <nav id="timeline" class="timeline">
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-item" data-scene="1" data-year="10000 BCE - 3000 BCE">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-label">Tarih Ã–ncesi</span>
+                </div>
+                <div class="timeline-item" data-scene="2" data-year="3000 BCE - 200 BCE">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-label">Erken Topluluklar</span>
+                </div>
+                <div class="timeline-item" data-scene="3" data-year="200 BCE - 100 CE">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-label">Ä°lk OluÅŸumlar</span>
+                </div>
+                <div class="timeline-item" data-scene="4" data-year="100 CE - 400 CE">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-label">Hunlar</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Kontrol Paneli -->
+        <div id="controls" class="controls-panel">
+            <button id="btn-map-info" class="control-btn" title="Harita LejantÄ±">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </button>
+            <button id="btn-play-pause" class="control-btn" title="Oynat/Duraklat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </button>
+            <button id="btn-speed" class="control-btn" title="HÄ±z">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-10 8 10 8h-9L13 2z"/>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript ModÃ¼lleri -->
+    <script src="js/data-loader.js"></script>
+    <script src="js/scroll-engine.js"></script>
+    <script src="js/map-engine.js"></script>
+    <script src="js/scene-manager.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/animation-engine.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
+
